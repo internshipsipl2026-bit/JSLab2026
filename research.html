@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Soft Matter &amp; Complex Fluid Lab</title>
+<meta name="description" content="Research areas of the Soft Matter & Complex Fluid Lab, IIT Bombay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Mulish:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4FA; --white:#fff; --black:#000; --ink:#1c1c1c; --muted:#444;
+  --accent:#3D4DAD; --line:#000; --max:1224px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Mulish","Avenir Next","Avenir",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:500;color:var(--black);line-height:1.25}
+.wrap{width:90.5%;max-width:var(--max);margin:0 auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+
+/* Header */
+.site-header{background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:122px;border-bottom:1px solid var(--line)}
+.logo{margin-left:3.4%}
+.logo img{width:110px;height:auto}
+.site-nav ul{list-style:none;display:flex;gap:0}
+.site-nav a{display:block;padding:8px 20px;text-decoration:none;font-size:14px;font-weight:400;color:var(--black);transition:color .2s}
+.site-nav li:last-child a{padding-right:84px}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:#000;margin:5px 0}
+
+/* Shared bits */
+.btn{display:inline-block;padding:9px 26px;font-size:13px;font-weight:400;text-decoration:none;border:1px solid #000;color:#000;background:#fff;transition:background .2s,color .2s}
+.btn:hover{background:#000;color:#fff}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 25px}
+.btn.solid:hover{background:#fff;color:var(--accent)}
+.rule-title{display:flex;align-items:center;gap:56px;margin-bottom:46px}
+.rule-title::before,.rule-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.rule-title h2{font-size:24px;letter-spacing:.04em;white-space:nowrap}
+.spaced{letter-spacing:.09em}
+
+/* Contact + sponsors + footer */
+.contact{text-align:center;padding:70px 0 20px}
+.contact h2{font-size:24px;letter-spacing:.04em;max-width:340px;margin:0 auto 22px}
+.contact p{font-size:13px;font-weight:400;margin-bottom:14px}
+.contact a{text-decoration:none}
+.contact a:hover{color:var(--accent)}
+.sponsors{background:linear-gradient(var(--bg) 0,var(--bg) 26px,var(--white) 26px);padding:0 0 26px}
+.sponsors .logos{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.sponsors .logos img{height:auto;object-fit:contain}
+.sponsors p{text-align:center;font-style:italic;font-size:13px;font-weight:400;margin-top:12px}
+.site-footer .wrap{border-top:1px solid var(--line);padding:24px 0 22px;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:400}
+
+@media (max-width:900px){
+  .wrap{width:92%}
+  .site-header .wrap{height:90px;position:relative}
+  .logo{margin-left:0}
+  .logo img{width:80px}
+  .menu-btn{display:block}
+  .site-nav ul{display:none;position:absolute;top:90px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);z-index:20;padding:6px 0 12px}
+  .site-nav ul.open{display:flex}
+  .site-nav li:last-child a{padding-right:20px}
+  .rule-title{gap:18px}
+  .sponsors{background:var(--white);padding-top:20px}
+}
+
+/* Page banner with overlapping white title card (Research, Publications) */
+.page-hero img{width:100%;height:auto;aspect-ratio:1223/344;object-fit:cover}
+.page-hero .title-card{position:relative;z-index:2;width:62.1%;margin:-9.2% auto 0;background:#fff;padding:5.2% 0 4.4%;text-align:center}
+.page-hero .title-card h1{font-size:40px;font-weight:500}
+.full-bleed{width:100%}
+.full-bleed img{width:100%;height:auto}
+@media (max-width:900px){
+  .page-hero .title-card{width:100%;margin-top:0;padding:22px 0}
+  .page-hero .title-card h1{font-size:30px}
+}
+
+
+/* ---- Research ---- */
+.lead{width:54.5%;margin:0 auto;padding:30px 0 22px}
+.lead p{font-size:13.5px;font-weight:400;line-height:1.7;text-align:justify;margin-bottom:22px}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:64%;margin:0 auto}
+.tiles a{display:block;overflow:hidden;position:relative;text-decoration:none}
+.tiles span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;font-family:"Oswald",sans-serif;font-weight:500;font-size:22px;line-height:1.3;color:#000;letter-spacing:.03em;background:rgba(255,255,255,.28);transition:background .3s}
+.tiles a:hover span{background:rgba(255,255,255,.1)}
+.tiles img{width:100%;aspect-ratio:192/294;object-fit:cover;transition:transform .5s ease,filter .3s}
+.tiles a:hover img{transform:scale(1.04);filter:brightness(1.05)}
+
+.area{scroll-margin-top:20px}
+.area h2{font-size:22px;font-weight:500;margin-bottom:24px}
+.area .txt p{font-size:13px;font-weight:400;line-height:1.38;text-align:justify;margin-bottom:18px}
+.area ol{list-style:none;font-size:13px;font-weight:400;line-height:1.38;text-align:justify}
+.area figcaption{font-size:11.5px;font-style:italic;font-weight:400;color:#444;line-height:1.55;letter-spacing:.03em;text-align:justify}
+
+#rheology{margin-top:20px}
+.vid-banner{aspect-ratio:1223/408;overflow:hidden;background:#333}
+.vid-banner video{width:100%;height:100%;object-fit:cover;display:block}
+#rheology .body{display:grid;grid-template-columns:625px 421px;justify-content:center;gap:23px;padding:28px 0 22px}
+#rheology h2{grid-column:1/-1;margin-bottom:0}
+#rheology figure img{border:1px solid #000;width:100%;height:auto}
+#rheology figcaption{margin-top:16px;padding:0 8px}
+
+#polymers .body{display:grid;grid-template-columns:414px 477px;justify-content:center;gap:70px;padding:78px 0 40px}
+#polymers .figs{display:grid;grid-template-columns:153px 1fr;gap:14px;align-items:start}
+#polymers .figs .top{grid-column:1/-1;width:100%;height:auto}
+#polymers .figs img{height:auto}
+#polymers figcaption{padding-top:16px}
+#polymers .txt{padding-top:12px}
+#polymers h2{margin-bottom:46px;line-height:1.4}
+
+#modeling{background:#000}
+#modeling .bannerwrap{text-align:center}
+#modeling .bannerwrap img{height:397px;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+#modeling .body{background:var(--bg);display:grid;grid-template-columns:624px 421px;justify-content:center;gap:37px;padding:46px 0 30px}
+#modeling h2{grid-column:1/-1;margin-bottom:0}
+#modeling figure{align-self:start;margin-top:-28px}
+#modeling figure img{width:100%;height:auto}
+
+.crop-banner{overflow:hidden}
+.crop-banner img{width:100%;height:100%;object-fit:cover}
+#industrial .body{width:50%;margin:0 auto;padding:24px 0 40px}
+#industrial h2{text-align:center;font-size:24px;font-weight:600;margin-bottom:16px}
+
+@media (max-width:1100px){
+  #rheology .body,#polymers .body,#modeling .body{grid-template-columns:1fr;width:90%;margin:0 auto;gap:24px}
+  #modeling figure{margin-top:0}
+  .lead,#industrial .body{width:90%}
+}
+@media (max-width:700px){ .tiles{grid-template-columns:repeat(2,1fr);width:92%} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Soft Matter &amp; Complex Fluids Lab — home">
+      <img src="https://static.wixstatic.com/media/8acc51_91676fca7caa4c76b2f1f36be84ed261~mv2.png/v1/fill/w_280,h_242,al_c,q_85/logo_edited.png" alt="Soft Matter &amp; Complex Fluids Lab logo" width="110" height="95">
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="news-updates.html">News &amp; Updates</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <img src="https://static.wixstatic.com/media/8acc51_666b08ac4b6645e0839e3bffee78d6cb~mv2.jpg/v1/fill/w_2446,h_688,al_c,q_85/research-hero.jpg" alt="Micrograph of needle-like crystals">
+    <div class="title-card"><h1>Research Areas</h1></div>
+  </section>
+
+  <section class="lead spaced">
+    <p>We study how interfacial forces impact the dynamics of complex fluids such as suspensions, emulsions, foams, micro-emulsions, polymers and glasses. These are already crucial for industrial processes and products due to their peculiar rheology and flow characteristics. But we are now in an era where industries must maneuver through quick transitions in technologies under restricting resources, laying stress on novel materials that tailor to a purpose with a specific property.</p>
+    <p>Through a combination of experiments and theoretical models we create the desired characteristics by using fundamentals of solid mechanics, hydrodynamics, surface phenomena and statistical thermodynamics. We rely on experimental techniques of imaging, diffraction and scattering, rheometry and use computational techniques such as molecular dynamics and finite element methods.</p>
+  </section>
+
+  <nav class="tiles" aria-label="Research areas">
+    <a href="#rheology"><img src="https://static.wixstatic.com/media/8acc51_b6729725772a45e2878e865e3e99c100~mv2.jpg/v1/fill/w_384,h_588,al_c,q_85/rheology.jpg" alt=""><span>Soft Matter<br>Rheology</span></a>
+    <a href="#polymers"><img src="https://static.wixstatic.com/media/8acc51_f13d008d209c40d0af71c29c2e3ce384~mv2.jpg/v1/fill/w_384,h_588,al_c,q_85/polymers.jpg" alt=""><span>Engineering Polymers &amp; Colloidal Particles</span></a>
+    <a href="#modeling"><img src="https://static.wixstatic.com/media/8acc51_4353a3dadda240ad9779c7b5920f8969~mv2.jpg/v1/fill/w_384,h_588,al_c,q_85/modeling.jpg" alt=""><span>Material Modeling<br>&amp;<br>Simulation</span></a>
+    <a href="#industrial"><img src="https://static.wixstatic.com/media/8acc51_09b910c619344b2aa186204be9f44bbb~mv2.jpg/v1/fill/w_384,h_588,al_c,q_85/industrial.jpg" alt=""><span>Industrial Manufacturing of Complex Phase System</span></a>
+  </nav>
+
+  <!-- 1. Rheology of Polycrystalline Particles -->
+  <section class="area" id="rheology">
+    <div class="wrap vid-banner">
+      <video autoplay muted loop playsinline preload="metadata" aria-label="Video of spherulitic crystal growth" poster="https://static.wixstatic.com/media/8acc51_5f6fb534d61a4916840959486f0d40aff000.jpg/v1/fill/w_2446,h_816,al_c,q_80/poster.jpg">
+        <source src="https://video.wixstatic.com/video/8acc51_5f6fb534d61a4916840959486f0d40af/720p/mp4/file.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="body">
+      <h2>Rheology of Polycrystalline Particles</h2>
+      <div class="txt">
+        <p>Self-generating networks of organic crystals impart texture, strength, and stability to food, pharmaceutical, cosmetic products, and other materials such as crude oil. We study the in-situ crystallization and network formation at fluid-fluid interfaces or in the bulk of the liquid, quantify their rheological properties, and investigate the conditions under which they behave as “gels” or as “glasses.” Our objective is to tailor material properties to cater to process and industry requirements. We have developed technologies that enable:</p>
+        <ol>
+          <li>1. Identification of the optimum composition and process combination to formulate stable Pickering emulsions for pharmaceutical and FMCG applications</li>
+          <li>2. Fracture of wax stabilized Pickering interface to break water in crude oil emulsions by novel surfactant combinations;</li>
+          <li>3. Breakage of networked suspensions by harnessing differences in electrical properties of two phases via application of strong electric fields; and</li>
+          <li>4. Growth of networks at interfaces (Pickering crystallization) and in bulk and the corresponding 2D and 3D rheological characterization of the solid-like behavior.</li>
+        </ol>
+      </div>
+      <figure>
+        <img src="https://static.wixstatic.com/media/8acc51_90d38ddfcaf94d188bbc5e099ddaa67e~mv2.png/v1/fill/w_1080,h_460,al_c,q_85/emulsion-ab.png" width="1080" height="460" alt="(a) Optical micrograph of an emulsion; (b) artist's rendering of crystal networks">
+        <figcaption>(a) Optical Micrograph of an emulsion with 1% w/w monoglyceride (MG) at the interface of PEG droplets in paraffin oil; Crystals are seen to encapsulate the droplets. (b) Artist’s rendering showing plate-like crystals forming interfacial network and spherulitic crystals forming bulk network.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Engineering Polymers and Colloidal Particles -->
+  <section class="area" id="polymers">
+    <div class="full-bleed crop-banner" style="aspect-ratio:1350/387"><img src="https://static.wixstatic.com/media/8acc51_cd9daad6f3db41d490f39593598b3c6a~mv2.jpg/v1/fill/w_2700,h_774,al_c,q_85/polymers-banner.jpg" alt="Dark-field image of particle aggregates"></div>
+    <div class="body">
+      <div class="figs">
+        <img class="top" src="https://static.wixstatic.com/media/8acc51_606d6dc71db2400e8a49b7336a5cc684~mv2.jpg/v1/fill/w_1034,h_800,al_c,q_85/wax-abc.jpg" width="1034" height="800" alt="Wax crystal growth during cooling, with and without additives, and SEM images">
+        <img src="https://static.wixstatic.com/media/8acc51_a61af14562184fb39e4bf6bf0165c751~mv2.jpg/v1/fill/w_382,h_450,al_c,q_85/wax-d.jpg" width="382" height="450" alt="Elastic modulus of wax network during cooling">
+        <figcaption>Growth of wax crystals during cooling (a) without any additives, and (b) with 2000 ppm of silica nanoparticles grafted with octadecyl chains, (c) SEM images of wax crystals grown in the presence of grafted silica nanoparticles showing particles embedded in between wax layers, and (d) Elastic modulus of wax network during cooling. Modulus decreases upon addition of our nano-particles due to reduced network connectivity.</figcaption>
+      </div>
+      <div class="txt">
+        <h2>Engineering Polymers and Colloidal Particles to Control and Tailor Crystal Habit</h2>
+        <p>Particle shape has a bearing on physicochemical properties such as rate of dissolution, the perceived colour of pigments, packing density and flowability of powders, and rheological characteristics of wet and dry suspensions. Small molecules and salts dissolved in the mother liquor as growth-modifying additives have been long used to control the shape of particles formed during crystallization and their function is well understood. However, the growth-modifying action of larger molecules such as polymers and polymeric surfactants is relatively new.</p>
+        <p>We have demonstrated that similar hierarchical crystal habits can be achieved from the use of modifiers that span a range of lengths scales: molecules (&lt; 2 nm), polymers (~5-10 nm), and colloidal particles (50-1000 nm). We have also correlated the rheological properties of the suspensions to the hierarchical crystal habits, quantified in terms of network connectivity and particle dimensions. The respective growth mechanisms for the various growth modifiers are also a focal point of our research.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Material Modeling & Simulation -->
+  <section class="area" id="modeling">
+    <div class="bannerwrap"><img src="https://static.wixstatic.com/media/8acc51_72c95ab3375248929b8cc27b45749acf~mv2.gif" alt="Molecular dynamics snapshot of molecules assembling on a crystal surface"></div>
+    <div class="body">
+      <h2>Material Modeling &amp; Simulation</h2>
+      <div class="txt">
+        <p>Using molecular dynamics-based simulations we have been able to understand the underlying mechanism behind the association of similarly charged weak polyelectrolytes and the impact of additives on the kinetics of solute crystal growth from solutions to predict the influence of novel additives on the crystal habit of fatty acids.</p>
+        <p>The image represent effect of protonation, α, on the association of like-charged PEI chains estimated using all-atom MD simulations and the umbrella sampling technique. We show that only at certain protonation levels, self-assembly of PEI chains can occur, driven largely by the condensation of counterions (shown as purple spheres) between two chains. The potential of mean force (PMF) is seen to be the least for intermediate protonation (α=0.71) where larger fraction of counterions are condensed.</p>
+      </div>
+      <figure><img src="https://static.wixstatic.com/media/8acc51_2af79d339b604970936cb02fc0d12423~mv2.jpg/v1/fill/w_1052,h_554,al_c,q_85/modeling-fig.jpg" width="1052" height="554" alt="Snapshots of PEI chain association at different protonation levels and potential of mean force curves"></figure>
+    </div>
+  </section>
+
+  <!-- 4. Industrial Manufacturing -->
+  <section class="area" id="industrial">
+    <div class="full-bleed crop-banner" style="aspect-ratio:1350/400"><img src="https://static.wixstatic.com/media/8acc51_2a807ecdbad64a0cae64a1cf2edfce32~mv2.jpg/v1/fill/w_2700,h_800,al_c,q_85/continuous-setup.jpg" alt="Jacketed glass reactor in the lab's continuous manufacturing set-up"></div>
+    <div class="body txt">
+      <h2>Industrial Manufacturing of Complex Phase Systems</h2>
+      <p>Continuous manufacturing technologies with integrated control systems and IOT strategies are the key drivers for the so-called ‘Industry 4.0 revolution’. Implementing these approaches for the manufacture of complex phase materials is challenging as these systems are highly sensitive to the processing conditions and minor deviations lead to major changes in the microstructure, macroscopic rheology, and performance of these products.</p>
+      <p>Based on these design principles we have developed the following tools:<br>
+      1. An end-to-end continuous technology with a modular approach that allows sequential addition of ingredients and inline unit operations with automated control for the manufacture of complex phase systems. Such machinery holds immense potential for the manufacture of emulsions, gels, soaps, and slurries.<br>
+      2. A semi-continuous set-up for manufacturing of gelled yet flowable slurry fuels with high boron nanoparticle loading. The goal of the set-up is to produce highly energetic and stable slurry fuels for use in combustors.</p>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact">
+    <h2>Contact us for collaborations and licensable technologies</h2>
+    <p>229, Chemical Engineering, IIT Bombay</p>
+    <p><a href="mailto:jyotiseth@iitb.ac.in">jyotiseth@iitb.ac.in</a></p>
+    <p><a href="tel:+912225767226">+91 (22) 2576 7226</a></p>
+  </section>
+  <section class="sponsors" aria-label="Prior sponsors and collaborators">
+    <div class="logos">
+      <img src="https://static.wixstatic.com/media/8acc51_bf8824b1fc1c4132b21fb7705cdffe27~mv2.png/v1/fill/w_330,h_124,al_c,q_85/logo.png" alt="Vedanta" width="132" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_0dd6cab18fd647e0adfb8bdadc6599fe~mv2.png/v1/fill/w_192,h_192,al_c,q_85/logo.png" alt="ONGC" width="77" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_51594c0b878b4e0e810b71aa516ecd80~mv2.jpg/v1/fill/w_322,h_124,al_c,q_85/logo.jpg" alt="HAL" width="128" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_2df7ada794d54832a80a4511064b620d~mv2.png/v1/fill/w_310,h_124,al_c,q_85/logo.png" alt="Pfizer" width="124" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_bfea2f49e1b94bb08c28d726e5e789c3~mv2.png/v1/fill/w_280,h_176,al_c,q_85/logo.png" alt="Mangalam Cement" width="112" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_7554922f132f4045914af8de2dcbf72a~mv2.png/v1/fill/w_292,h_100,al_c,q_85/logo.png" alt="Dow" width="117" loading="lazy">
+    </div>
+    <p>Prior Sponsors &amp; Collaborators</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">© 2023 by Jyoti Seth.</div></footer>
+
+<script>
+const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

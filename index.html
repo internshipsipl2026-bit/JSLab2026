@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Soft Matter &amp; Complex Fluid Lab</title>
+<meta name="description" content="Soft Matter & Complex Fluid Lab, Department of Chemical Engineering, IIT Bombay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Mulish:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4FA; --white:#fff; --black:#000; --ink:#1c1c1c; --muted:#444;
+  --accent:#3D4DAD; --line:#000; --max:1224px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Mulish","Avenir Next","Avenir",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:500;color:var(--black);line-height:1.25}
+.wrap{width:90.5%;max-width:var(--max);margin:0 auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+
+/* Header */
+.site-header{background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:122px;border-bottom:1px solid var(--line)}
+.logo{margin-left:3.4%}
+.logo img{width:110px;height:auto}
+.site-nav ul{list-style:none;display:flex;gap:0}
+.site-nav a{display:block;padding:8px 20px;text-decoration:none;font-size:14px;font-weight:400;color:var(--black);transition:color .2s}
+.site-nav li:last-child a{padding-right:84px}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:#000;margin:5px 0}
+
+/* Shared bits */
+.btn{display:inline-block;padding:9px 26px;font-size:13px;font-weight:400;text-decoration:none;border:1px solid #000;color:#000;background:#fff;transition:background .2s,color .2s}
+.btn:hover{background:#000;color:#fff}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 25px}
+.btn.solid:hover{background:#fff;color:var(--accent)}
+.rule-title{display:flex;align-items:center;gap:56px;margin-bottom:46px}
+.rule-title::before,.rule-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.rule-title h2{font-size:24px;letter-spacing:.04em;white-space:nowrap}
+.spaced{letter-spacing:.09em}
+
+/* Contact + sponsors + footer */
+.contact{text-align:center;padding:70px 0 20px}
+.contact h2{font-size:24px;letter-spacing:.04em;max-width:340px;margin:0 auto 22px}
+.contact p{font-size:13px;font-weight:400;margin-bottom:14px}
+.contact a{text-decoration:none}
+.contact a:hover{color:var(--accent)}
+.sponsors{background:linear-gradient(var(--bg) 0,var(--bg) 26px,var(--white) 26px);padding:0 0 26px}
+.sponsors .logos{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.sponsors .logos img{height:auto;object-fit:contain}
+.sponsors p{text-align:center;font-style:italic;font-size:13px;font-weight:400;margin-top:12px}
+.site-footer .wrap{border-top:1px solid var(--line);padding:24px 0 22px;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:400}
+
+@media (max-width:900px){
+  .wrap{width:92%}
+  .site-header .wrap{height:90px;position:relative}
+  .logo{margin-left:0}
+  .logo img{width:80px}
+  .menu-btn{display:block}
+  .site-nav ul{display:none;position:absolute;top:90px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);z-index:20;padding:6px 0 12px}
+  .site-nav ul.open{display:flex}
+  .site-nav li:last-child a{padding-right:20px}
+  .rule-title{gap:18px}
+  .sponsors{background:var(--white);padding-top:20px}
+}
+
+/* Page banner with overlapping white title card (Research, Publications) */
+.page-hero img{width:100%;height:auto;aspect-ratio:1223/344;object-fit:cover}
+.page-hero .title-card{position:relative;z-index:2;width:62.1%;margin:-9.2% auto 0;background:#fff;padding:5.2% 0 4.4%;text-align:center}
+.page-hero .title-card h1{font-size:40px;font-weight:500}
+.full-bleed{width:100%}
+.full-bleed img{width:100%;height:auto}
+@media (max-width:900px){
+  .page-hero .title-card{width:100%;margin-top:0;padding:22px 0}
+  .page-hero .title-card h1{font-size:30px}
+}
+
+
+/* ---- Home ---- */
+.intro{text-align:center;padding:40px 0 38px}
+.intro h1{font-size:40px;font-weight:600;letter-spacing:.06em}
+.intro p{max-width:575px;margin:26px auto 0;font-size:13.5px;font-weight:400;line-height:1.55}
+
+.media-box{position:relative;height:435px;overflow:hidden;background:#ddd}
+.media-box img,.media-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.research-card{position:relative;z-index:2;width:64%;margin:-227px auto 0;background:#fff;padding:36px 64px 44px;text-align:center}
+.research-card h2{font-size:24px;letter-spacing:.04em;margin-bottom:24px}
+.research-card p{font-size:13.5px;font-weight:400;line-height:1.6;margin-bottom:16px;text-align:justify}
+.research-card .btn{margin-top:10px}
+
+.team{padding:96px 0 40px}
+.pi-card{display:flex;gap:48px;width:668px;max-width:100%;margin:0 auto;background:#fff;padding:10px 13px 11px 24px}
+.pi-card img{width:172px;height:260px;object-fit:cover;flex:none}
+.pi-card h3{font-size:20px;margin:10px 0 8px}
+.pi-card .role{font-size:13px;font-weight:400;margin-bottom:12px}
+.pi-card p.bio{font-size:12.5px;font-weight:400;line-height:1.42;text-align:justify}
+.pi-card .btn{display:block;width:max-content;margin:16px auto 0}
+
+.pubs{padding:90px 0 34px}
+.carousel{position:relative;max-width:760px;margin:0 auto;text-align:center}
+.slide{display:none;padding:0 72px}
+.slide.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.slide h3{font-size:20px;line-height:1.5;margin-bottom:20px}
+.slide p{font-size:13.5px;font-weight:400;line-height:1.55;margin-bottom:38px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;padding:10px}
+.arrow svg{width:16px;height:30px;stroke:#000;stroke-width:1.4;fill:none}
+.arrow.prev{left:-12px}.arrow.next{right:-12px}
+.arrow:disabled{opacity:.3;cursor:default}
+
+.banner{height:320px;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover}
+
+@media (max-width:900px){
+  .intro h1{font-size:30px}
+  .media-box{height:300px}
+  .research-card{width:100%;margin-top:0;padding:28px 22px}
+  .pi-card{flex-direction:column;align-items:center;gap:10px;padding:20px}
+  .slide{padding:0 34px}
+  .banner{height:200px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Soft Matter &amp; Complex Fluids Lab — home">
+      <img src="https://static.wixstatic.com/media/8acc51_91676fca7caa4c76b2f1f36be84ed261~mv2.png/v1/fill/w_280,h_242,al_c,q_85/logo_edited.png" alt="Soft Matter &amp; Complex Fluids Lab logo" width="110" height="95">
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <ul id="menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="news-updates.html">News &amp; Updates</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro wrap">
+    <h1>Soft Matter &amp; Complex Fluid Lab</h1>
+    <p class="spaced">The core of our research lies in studying the formation and evolution of material microstructure and its relationship to macroscopic rheological properties. We employ this understanding to create materials with the desired microstructure and functional properties.</p>
+  </section>
+
+  <section class="wrap" id="research">
+    <div class="media-box">
+      <img src="https://static.wixstatic.com/media/8acc51_41c411e3f44a4513b79b4bd2e4a75525f000.jpg/v1/fill/w_1392,h_1100,al_c,q_80/crystals.jpg" alt="">
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="https://video.wixstatic.com/video/8acc51_41c411e3f44a4513b79b4bd2e4a75525/720p/mp4/file.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="research-card">
+      <h2>Research</h2>
+      <p class="spaced">We study how interfacial forces impact the dynamics of complex fluids such as suspensions, emulsions, foams, micro-emulsions, polymers and glasses. These are already crucial for industrial processes and products due to their peculiar rheology and flow characteristics. But we are now in an era where industries must maneuver through quick transitions in technologies under restricting resources, laying stress on novel materials that tailor to a purpose with a specific property.</p>
+      <p class="spaced">Through a combination of experiments and theoretical models we create the desired characteristics by using fundamentals of solid mechanics, hydrodynamics, surface phenomena and statistical thermodynamics. We rely on experimental techniques of imaging, diffraction and scattering, rheometry and use computational techniques such as molecular dynamics and finite element methods.</p>
+      <a class="btn" href="research.html">Read More</a>
+    </div>
+  </section>
+
+  <section class="team wrap" id="team">
+    <div class="rule-title"><h2>Team</h2></div>
+    <article class="pi-card">
+      <img src="https://static.wixstatic.com/media/8acc51_7fb6b290e83a4eceac94db77f2aaea08~mv2.jpg/v1/fill/w_344,h_520,al_c,q_85/JyotiS.jpg" alt="Prof. Jyoti R. Seth" loading="lazy">
+      <div>
+        <h3>Prof. Jyoti R. Seth</h3>
+        <div class="role">Principal Investigator</div>
+        <p class="bio">Jyoti Seth is a Professor in the Department of Chemical Engineering at Indian Institute of Technology, Bombay (IITB). With a decade long experience in research and teaching, she specialises in the field of Rheology, Complex Fluids and Colloids. She is focused on developing novel materials and processes through a combination of experiments and theoretical models using the fundamentals of solid mechanics, hydrodynamics, surface phenomena and statistical thermodynamics. She received her Bachelors in Chemical Engineering from ICT, Mumbai and her Masters and PhD from University of Texas at Austin.</p>
+        <a class="btn" href="about.html">View More</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="pubs wrap" id="publications">
+    <div class="rule-title"><h2>Latest Publications</h2></div>
+    <div class="carousel" aria-roledescription="carousel">
+      <button class="arrow prev" aria-label="Previous publication"><svg viewBox="0 0 16 30"><path d="M15 1L1 15l14 14"/></svg></button>
+      <!-- Add more publications by copying an <article class="slide"> block -->
+      <article class="slide active">
+        <h3>Modifying Wax Crystal Morphology Using Hydrophobized Silica Nanoparticles</h3>
+        <p class="spaced">P. Saxena, V. A. Juvekar, S. Porwal, V. Prakash, J. R. Seth<br>Crystal Growth &amp; Design, 26(3), 1048-1063 (2026)</p>
+        <a class="btn solid" href="publications.html">View All Publications</a>
+      </article>
+      <article class="slide">
+        <h3>Flow behavior of waxy crude oils under electric field: Effect of their dielectric constants</h3>
+        <p class="spaced">A. Jain, V. A. Juvekar, V. Prakash, S. Gupta, J. R. Seth<br>Journal of Rheology, 70(6), 1453-1470 (2026)</p>
+        <a class="btn solid" href="https://pubs.aip.org/sor/jor/article/70/6/1453/3407274/Flow-behavior-of-waxy-crude-oils-under-electric" target="_blank" rel="noopener">Read More</a>
+      </article>
+      <article class="slide">
+        <h3>Dynamics of viscosity reduction of a high-waxy crude oil under electric field: Effect of temperature and shear rate</h3>
+        <p class="spaced">A. Jain, V. A. Juvekar, V. Prakash, N. Kumar, J. R. Seth<br>Physics of Fluids, 37(2), 023395 (2025)</p>
+        <a class="btn solid" href="https://pubs.aip.org/aip/pof/article/37/2/023395/3337461/Dynamics-of-viscosity-reduction-of-a-high-waxy" target="_blank" rel="noopener">Read More</a>
+      </article>
+      <article class="slide">
+        <h3>Crystallization and Rheology of Mono- and Diglycerides and Their Role in Stabilization of Emulsion Droplets in Model Topical Ointments</h3>
+        <p class="spaced">The crystallization behavior of commercial mono- and diglycerides (MDG) in paraffin oil is studied to develop an in-depth understanding of the polymorphic transitions useful for the physical stability of petroleum oil-based topical emulsions. Optical microscopy and differential scanning calorimetry measurements showed the formation of plate-like and spherulite crystals at high and low temperatures, in sequence, while cooling a solution of MDG dissolved in oil.</p>
+        <a class="btn solid" href="https://doi.org/10.1021/acs.langmuir.2c00202" target="_blank" rel="noopener">Read More</a>
+      </article>
+      <button class="arrow next" aria-label="Next publication"><svg viewBox="0 0 16 30"><path d="M1 1l14 14L1 29"/></svg></button>
+    </div>
+  </section>
+
+  <div class="wrap banner">
+    <img src="https://static.wixstatic.com/media/8acc51_ae796dd8c5b740b3bdb9cdf1526ed91c~mv2.png/v1/fill/w_1600,h_857,al_c,q_85/emulsion.png" alt="Micrograph of a crude oil emulsion" loading="lazy">
+  </div>
+
+  <section class="contact wrap" id="contact">
+    <h2>Contact us for collaborations and licensable technologies</h2>
+    <p>229, Chemical Engineering, IIT Bombay</p>
+    <p><a href="mailto:jyotiseth@iitb.ac.in">jyotiseth@iitb.ac.in</a></p>
+    <p><a href="tel:+912225767226">+91 (22) 2576 7226</a></p>
+  </section>
+  <section class="sponsors" aria-label="Prior sponsors and collaborators">
+    <div class="logos">
+      <img src="https://static.wixstatic.com/media/8acc51_bf8824b1fc1c4132b21fb7705cdffe27~mv2.png/v1/fill/w_330,h_124,al_c,q_85/logo.png" alt="Vedanta" width="132" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_0dd6cab18fd647e0adfb8bdadc6599fe~mv2.png/v1/fill/w_192,h_192,al_c,q_85/logo.png" alt="ONGC" width="77" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_51594c0b878b4e0e810b71aa516ecd80~mv2.jpg/v1/fill/w_322,h_124,al_c,q_85/logo.jpg" alt="HAL" width="128" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_2df7ada794d54832a80a4511064b620d~mv2.png/v1/fill/w_310,h_124,al_c,q_85/logo.png" alt="Pfizer" width="124" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_bfea2f49e1b94bb08c28d726e5e789c3~mv2.png/v1/fill/w_280,h_176,al_c,q_85/logo.png" alt="Mangalam Cement" width="112" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_7554922f132f4045914af8de2dcbf72a~mv2.png/v1/fill/w_292,h_100,al_c,q_85/logo.png" alt="Dow" width="117" loading="lazy">
+    </div>
+    <p>Prior Sponsors &amp; Collaborators</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">© 2023 by Jyoti Seth.</div></footer>
+
+<script>
+const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+(function(){
+  const slides=[...document.querySelectorAll('.slide')], prev=document.querySelector('.arrow.prev'), next=document.querySelector('.arrow.next');
+  let i=0;
+  function show(n){slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');}
+  prev.addEventListener('click',()=>show(i-1)); next.addEventListener('click',()=>show(i+1));
+})();
+</script>
+</body>
+</html>

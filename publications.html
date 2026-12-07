@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications | Soft Matter &amp; Complex Fluid Lab</title>
+<meta name="description" content="Publications of the Soft Matter & Complex Fluid Lab, IIT Bombay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Mulish:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4FA; --white:#fff; --black:#000; --ink:#1c1c1c; --muted:#444;
+  --accent:#3D4DAD; --line:#000; --max:1224px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Mulish","Avenir Next","Avenir",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:500;color:var(--black);line-height:1.25}
+.wrap{width:90.5%;max-width:var(--max);margin:0 auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+
+/* Header */
+.site-header{background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:122px;border-bottom:1px solid var(--line)}
+.logo{margin-left:3.4%}
+.logo img{width:110px;height:auto}
+.site-nav ul{list-style:none;display:flex;gap:0}
+.site-nav a{display:block;padding:8px 20px;text-decoration:none;font-size:14px;font-weight:400;color:var(--black);transition:color .2s}
+.site-nav li:last-child a{padding-right:84px}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:#000;margin:5px 0}
+
+/* Shared bits */
+.btn{display:inline-block;padding:9px 26px;font-size:13px;font-weight:400;text-decoration:none;border:1px solid #000;color:#000;background:#fff;transition:background .2s,color .2s}
+.btn:hover{background:#000;color:#fff}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 25px}
+.btn.solid:hover{background:#fff;color:var(--accent)}
+.rule-title{display:flex;align-items:center;gap:56px;margin-bottom:46px}
+.rule-title::before,.rule-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.rule-title h2{font-size:24px;letter-spacing:.04em;white-space:nowrap}
+.spaced{letter-spacing:.09em}
+
+/* Contact + sponsors + footer */
+.contact{text-align:center;padding:70px 0 20px}
+.contact h2{font-size:24px;letter-spacing:.04em;max-width:340px;margin:0 auto 22px}
+.contact p{font-size:13px;font-weight:400;margin-bottom:14px}
+.contact a{text-decoration:none}
+.contact a:hover{color:var(--accent)}
+.sponsors{background:linear-gradient(var(--bg) 0,var(--bg) 26px,var(--white) 26px);padding:0 0 26px}
+.sponsors .logos{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.sponsors .logos img{height:auto;object-fit:contain}
+.sponsors p{text-align:center;font-style:italic;font-size:13px;font-weight:400;margin-top:12px}
+.site-footer .wrap{border-top:1px solid var(--line);padding:24px 0 22px;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:400}
+
+@media (max-width:900px){
+  .wrap{width:92%}
+  .site-header .wrap{height:90px;position:relative}
+  .logo{margin-left:0}
+  .logo img{width:80px}
+  .menu-btn{display:block}
+  .site-nav ul{display:none;position:absolute;top:90px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);z-index:20;padding:6px 0 12px}
+  .site-nav ul.open{display:flex}
+  .site-nav li:last-child a{padding-right:20px}
+  .rule-title{gap:18px}
+  .sponsors{background:var(--white);padding-top:20px}
+}
+
+/* Page banner with overlapping white title card (Research, Publications) */
+.page-hero img{width:100%;height:auto;aspect-ratio:1223/344;object-fit:cover}
+.page-hero .title-card{position:relative;z-index:2;width:62.1%;margin:-9.2% auto 0;background:#fff;padding:5.2% 0 4.4%;text-align:center}
+.page-hero .title-card h1{font-size:40px;font-weight:500}
+.full-bleed{width:100%}
+.full-bleed img{width:100%;height:auto}
+@media (max-width:900px){
+  .page-hero .title-card{width:100%;margin-top:0;padding:22px 0}
+  .page-hero .title-card h1{font-size:30px}
+}
+
+
+/* ---- Publications ---- */
+.pub-list{width:61.5%;margin:0 auto;padding:30px 0 150px}
+.pub-list h2{font-family:"Mulish",Helvetica,Arial,sans-serif;font-size:22px;font-weight:400;color:#000;margin:30px 0 24px}
+.pub-list ul{padding-left:33px}
+.pub-list .pub-section{display:flex;align-items:center;gap:24px;margin:64px 0 6px}
+.pub-list .pub-section:first-child{margin-top:20px}
+.pub-list .pub-section::after{content:"";flex:1;height:1px;background:#000}
+.pub-list .pub-section h2{font-family:"Oswald",sans-serif;font-size:26px;font-weight:500;margin:0;white-space:nowrap}
+.pub-list li{font-size:17px;font-weight:400;line-height:1.46;text-align:justify;color:#111}
+.pub-list a{text-decoration:none;border-bottom:1px solid #9aa0c8}
+.pub-list a:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:900px){ .pub-list{width:90%} .pub-list li{font-size:15px} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Soft Matter &amp; Complex Fluids Lab — home">
+      <img src="https://static.wixstatic.com/media/8acc51_91676fca7caa4c76b2f1f36be84ed261~mv2.png/v1/fill/w_280,h_242,al_c,q_85/logo_edited.png" alt="Soft Matter &amp; Complex Fluids Lab logo" width="110" height="95">
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="news-updates.html">News &amp; Updates</a></li>
+        <li><a href="publications.html" aria-current="page">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap page-hero">
+    <img src="https://static.wixstatic.com/media/8acc51_1002d4e0703347b884a9046a53dc6f38~mv2.png/v1/fill/w_2446,h_688,al_c,q_85/publications-hero.png" alt="Illustration of crystal-coated droplets">
+    <div class="title-card"><h1>Publications</h1></div>
+  </section>
+
+  <section class="pub-list">
+    <div class="pub-section"><h2>Journal Articles</h2></div>
+
+    <h2>2026</h2>
+    <ul>
+      <li>Jain, A., V. A. Juvekar, V. Prakash, S. Gupta, J. R. Seth, “Flow behavior of waxy crude oils under electric field: Effect of their dielectric constants,” Journal of Rheology, 70(6), 1453-1470 (2026). <a href="https://pubs.aip.org/sor/jor/article/70/6/1453/3407274/Flow-behavior-of-waxy-crude-oils-under-electric" target="_blank" rel="noopener">Read article</a></li>
+      <li>Saxena, P., V. A. Juvekar, S. Porwal, V. Prakash, J. R. Seth, “Modifying Wax Crystal Morphology Using Hydrophobized Silica Nanoparticles,” Crystal Growth &amp; Design, 26(3), 1048-1063 (2026)</li>
+      <li>Verma, P., V. Vijaykumar, V. A. Juvekar, J. R. Seth, R. M. Thaokar, “Use of Drop Rest Technique To Evaluate the Stability of Waxy Crude Oil Emulsion,” Langmuir, 42(19), 13251-13266 (2026)</li>
+      <li>Krishan, J., R. N. Roy, T. Thajudeen, J. R. Seth, Y. S. Mayya, S. Anand, “Modelling aerosol evolution under quiescent and turbulent conditions using a coupled fluid–particle dynamics solver incorporating fractal morphology,” Scientific Reports (2026)</li>
+    </ul>
+
+    <h2>2025</h2>
+    <ul>
+      <li>Jain, A., V. A. Juvekar, V. Prakash, N. Kumar, J. R. Seth, “Dynamics of viscosity reduction of a high-waxy crude oil under electric field: Effect of temperature and shear rate,” Physics of Fluids, 37(2), 023395 (2025). <a href="https://pubs.aip.org/aip/pof/article/37/2/023395/3337461/Dynamics-of-viscosity-reduction-of-a-high-waxy" target="_blank" rel="noopener">Read article</a></li>
+      <li>Singh, R. K., H. M. Gade, K. P. Sharma, J. R. Seth, “Entropy-Driven Attraction between Weakly Basic Polyelectrolytes Ionized with Monoprotic Acids,” Macromolecules, 58(6), 3058-3071 (2025)</li>
+      <li>Saez, P., P. U. Shirke, J. R. Seth, J. Alegre-Cebollada, A. Majumder, “Competing elastic and viscous gradients determine directional cell migration,” Mathematical Biosciences, 380, 109362 (2025)</li>
+      <li>Krishan, J., S. Anand, A. Singh, T. Thajudeen, J. R. Seth, Y. S. Mayya, “Effect of non-spherical morphology on aerosol evolution in reactor containment using size-dependent dynamic shape factors,” Nuclear Engineering and Design, 440, 114136 (2025)</li>
+    </ul>
+
+    <h2>2024</h2>
+    <ul>
+      <li>Baruah, A. N., M. S. Akkur, J. Seth, J. Shah, “Integrating sensor networks to facilitate efficient energy management for smart grids,” Measurement: Sensors, 36, 101393 (2024)</li>
+    </ul>
+
+    <h2>2023</h2>
+    <ul>
+      <li>Konda, K., M. S. Jacob, J. R. Seth, V. A. Juvekar, R. Gopalan, S. B. Moodakare, “Capacity degradation of lithium-ion cell: The role of free carbon black content in the slurry and drying induced cracks in LiFePO4 electrode,” Journal of Energy Storage, 74, 109477 (2023)</li>
+    </ul>
+
+    <h2>2022</h2>
+    <ul>
+      <li>Samim Ali, Anju Tiwari, Thean Yeoh, Pankaj Doshi, Narayani Kelkar, Jaymin C. Shah, and Jyoti R. Seth, “Crystallization and Rheology of Mono- and Diglycerides and Their Role in Stabilization of Emulsion Droplets in Model Topical Ointments,” Langmuir, 38(28), 8502-8512 (2022). <a href="https://doi.org/10.1021/acs.langmuir.2c00202" target="_blank" rel="noopener">doi:10.1021/acs.langmuir.2c00202</a></li>
+      <li>Amalaruban A., N. Kelkar, Krishan J., S. Anand, Y. S. Mayya, J. R. Seth, “Relationship Between the Mobility of Aggregates and Fluid Penetration Depth Across a Range of Fractal Dimensions Using Stokesian Dynamics,” Langmuir, 38(11), 3422-3433 (2022)</li>
+    </ul>
+
+    <h2>2021</h2>
+    <ul>
+      <li>Shirke, P., H. Goswami, V. Kumar, D. Shah, S. Beri, S. Das, J. Bellare, A., S. Mayor, K. V. Venkatesh, J. R. Seth, A., “‘Viscotaxis’- Directed Migration of Mesenchymal Stem Cells in Response to Loss Modulus Gradient,” Acta Biomaterialia, 135, 356-367 (2021)</li>
+      <li>Naveenkumar P. M., R. K. Singh, S. Mann, J. R. Seth, K. P. Sharma, “Polymer-Surfactant Driven Interactions and the Resultant Microstructure in Protein-Containing Liquid Crystal Droplets,” Langmuir, 19, 37(41):11949-11960 (2021)</li>
+    </ul>
+
+    <h2>2020</h2>
+    <ul>
+      <li>Jain, A., J. R. Seth, V. A. Juvekar, N. Verma, N. Pandey, “Remarkable decrease in the viscosity of waxy crude oil under an electric field,” Soft Matter, 16, 10657-10666 (2020)</li>
+      <li>Jain, M., J. R. Seth, R. Lohita, K. Sharma, “Unprecedented Self-Assembly in Dilute Aqueous Solution of Polyethyleneimine: Formation of Fibrillar Network,” Macromolecules, 53(20), 8974-8981 (2020)</li>
+      <li>Konda, K., S. B. Moodakare, P. L. Kumar, M. Battabyal, J. R. Seth, V. A. Juvekar, R. Gopalan, “Comprehensive effort on electrode slurry preparation for better electrochemical performance of LiFePO4 battery,” Journal of Power Sources, 480, 228837 (2020)</li>
+      <li>Krishnan, J., S. Anand, Y. S. Mayya, J. R. Seth, “Evolution dynamics of fractal aggregates in Continuously Stirred Tank Aerosol Reactors using Generalized Condensation Exponent,” Aerosol Science and Technology, 54, 802-810 (2020)</li>
+    </ul>
+
+    <h2>2019</h2>
+    <ul>
+      <li>Goswami, H., J. R. Seth, “Influence of Surfactant on Crystallization Kinetics of Stearic Acid,” Industrial and Engineering and Chemistry Research, 58, 7661-7669 (2019)</li>
+    </ul>
+
+    <h2>2015-2006</h2>
+    <ul>
+      <li>Seth, J. R., P. W. Wangikar, “Challenges and opportunities for microalgae-mediated CO2 capture and biorefinery,” Biotechnology and Bioengineering, 112, 1281-1296 (2015)</li>
+      <li>Seth J. R., Locatelli C., Monti F., Cloitre M., and Bonnecaze R. T., “How do Soft Glassy Materials Yield and Flow near Solid Surfaces” Soft Matter 8, 140-148 (2012)</li>
+      <li>Seth J. R., Mohan L., Locatelli C., Cloitre M. &amp; Bonnecaze R. T., “A micromechanical model to predict the flow of soft particle glasses,” Nature Materials, 10(11), 838-843 (2011) (<a href="https://doi.org/10.1038/NMAT3119" target="_blank" rel="noopener">DOI 10.1038/NMAT3119</a>)</li>
+      <li>Seth J. R., Cloitre M. and Bonnecaze R. T., “Influence of short-range forces on wall-slip in microgel pastes,” Journal of Rheology, 52, 1241-1268 (2008)</li>
+      <li>Seth, J. R., “On the rheology of dense pastes of soft particles,” PhD Dissertation, The University of Texas at Austin (2008)</li>
+      <li>Seth J. R., Cloitre M. and Bonnecaze, R. T., “Elastic Properties of Soft Particle Pastes,” Journal of Rheology, 50, 353-376 (2006)</li>
+    </ul>
+
+    <div class="pub-section"><h2>Patents</h2></div>
+
+    <h2>2021</h2>
+    <ul>
+      <li>Juvekar, V. A., M. S. Tirumkudulu, J. R. Seth, S. S. Vaze, “A Thermally Stable Tire Sealant,” US Patent Application 16/492,364 (2021)</li>
+    </ul>
+
+    <div class="pub-section"><h2>Conference Presentations</h2></div>
+
+    <h2>2024</h2>
+    <ul>
+      <li>Verma, P., V. A. Juvekar, J. R. Seth, V. Vijaykumar, R. Thaokar, “Use of Drop Rest Technique to Evaluate the Stability of Waxy Crude Oil,” 2024 AIChE Annual Meeting</li>
+      <li>Kelkar, N., J. R. Seth, “Fluid-Fluid Interfaces Stabilized By Solid Particles in Pickering Emulsions,” 2024 AIChE Annual Meeting</li>
+      <li>Amrale, R., J. R. Seth, V. A. Juvekar, “A Novel Technique to Characterize the Phenomena of Crystallization and Aggregation in a Suspension Settling in a Vertical Tube,” 2024 AIChE Annual Meeting</li>
+      <li>Kelkar, N., J. R. Seth, “Rheological Properties of Aspherical Particle Networks,” 2024 AIChE Annual Meeting</li>
+      <li>Saxena, P., J. R. Seth, V. A. Juvekar, “Impact of Silica Nanoparticles on Microstructure and Rheology of Wax Network Suspensions,” 2024 AIChE Annual Meeting</li>
+      <li>Vijaykumar, V., J. R. Seth, V. A. Juvekar, R. Thaokar, P. Verma, “Low-Temperature Demulsification of High Waxy and High Water Cut Pickering Crude Oil Emulsion,” 2024 AIChE Annual Meeting</li>
+      <li>Seth, J. R., N. Kelkar, “Emulsions and Foams Stabilized by Pickering Crystals,” APS March Meeting 2024, G34.002</li>
+      <li>Seth, J. R., N. Kelkar, “Rheological Properties of Aspherical Particle Networks,” APS March Meeting 2024, Y29.004</li>
+    </ul>
+
+    <h2>2023</h2>
+    <ul>
+      <li>Kelkar, N., J. R. Seth, “Predicting Coalescence of Particle Encrusted Drops by Interfacial Shear Rheology,” 76th Annual Meeting of the APS Division of Fluid Dynamics (2023)</li>
+      <li>Kelkar, N., J. R. Seth, “Rheology of Interfaces and Stability of Emulsions Formed By Pickering Crystallisation,” 2023 AIChE Annual Meeting</li>
+      <li>Saxena, P., J. R. Seth, V. A. Juvekar, “The influence of silica nanoparticles on the microstructure and rheology of the suspensions containing wax network,” APS March Meeting 2023, W16.003</li>
+    </ul>
+
+    <h2>2022</h2>
+    <ul>
+      <li>Kelkar, N. V., J. R. Seth, A. Amalaruban, Y. S. Mayya, J. Krishnan, S. Anand, “Exploration of Flexible Aggregate Mobility-Size Dependence and Fluid Penetration Depth Over a wide range of fractal dimensions using Stokesian Dynamics,” 75th Annual Meeting of the APS Division of Fluid Dynamics (2022)</li>
+      <li>Jain, A., V. A. Juvekar, J. R. Seth, “Breakage of Jammed Suspensions using DC Electric Field,” Bulletin of the American Physical Society, 67 (2022)</li>
+    </ul>
+
+    <h2>2014-2006</h2>
+    <ul>
+      <li>Seth, J. R., “Effect of Amphiphiles on the Rheology of Triglyceride Networks,” APS Division of Fluid Dynamics Meeting, A2.003 (2014)</li>
+      <li>Seth, J. R., M. Cloitre, R. T. Bonnecaze, “Influence of Short-Range Interactions on Wall-Slip in Microgel Pastes,” APS Division of Fluid Dynamics Meeting, KR.004 (2007)</li>
+      <li>Cloitre, M., J. R. Seth, R. T. Bonnecaze, “Yielding and flow of soft particle dispersions: the role of elasto-hydrodynamic interactions,” APS March Meeting, A21.011 (2006)</li>
+      <li>Seth, J. R., R. T. Bonnecaze, M. Cloitre, “Dynamic Simulations of Soft Particle Pastes,” 2006 AIChE Annual Meeting</li>
+      <li>Bonnecaze, R. T., M. Cloitre, J. R. Seth, “Yielding and flow of soft particles dispersions: the role of elasto-hydrodynamic interactions,” 3rd Annual European Rheology Conference (2006)</li>
+    </ul>
+  </section>
+
+  <section class="contact wrap" id="contact">
+    <h2>Contact us for collaborations and licensable technologies</h2>
+    <p>229, Chemical Engineering, IIT Bombay</p>
+    <p><a href="mailto:jyotiseth@iitb.ac.in">jyotiseth@iitb.ac.in</a></p>
+    <p><a href="tel:+912225767226">+91 (22) 2576 7226</a></p>
+  </section>
+  <section class="sponsors" aria-label="Prior sponsors and collaborators">
+    <div class="logos">
+      <img src="https://static.wixstatic.com/media/8acc51_bf8824b1fc1c4132b21fb7705cdffe27~mv2.png/v1/fill/w_330,h_124,al_c,q_85/logo.png" alt="Vedanta" width="132" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_0dd6cab18fd647e0adfb8bdadc6599fe~mv2.png/v1/fill/w_192,h_192,al_c,q_85/logo.png" alt="ONGC" width="77" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_51594c0b878b4e0e810b71aa516ecd80~mv2.jpg/v1/fill/w_322,h_124,al_c,q_85/logo.jpg" alt="HAL" width="128" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_2df7ada794d54832a80a4511064b620d~mv2.png/v1/fill/w_310,h_124,al_c,q_85/logo.png" alt="Pfizer" width="124" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_bfea2f49e1b94bb08c28d726e5e789c3~mv2.png/v1/fill/w_280,h_176,al_c,q_85/logo.png" alt="Mangalam Cement" width="112" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_7554922f132f4045914af8de2dcbf72a~mv2.png/v1/fill/w_292,h_100,al_c,q_85/logo.png" alt="Dow" width="117" loading="lazy">
+    </div>
+    <p>Prior Sponsors &amp; Collaborators</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">© 2023 by Jyoti Seth.</div></footer>
+
+<script>
+const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+</script>
+</body>
+</html>

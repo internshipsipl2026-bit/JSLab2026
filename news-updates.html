@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News &amp; Updates | Soft Matter &amp; Complex Fluid Lab</title>
+<meta name="description" content="News, updates and open positions at the Soft Matter & Complex Fluid Lab, IIT Bombay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Mulish:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4FA; --white:#fff; --black:#000; --ink:#1c1c1c; --muted:#444;
+  --accent:#3D4DAD; --line:#000; --max:1224px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Mulish","Avenir Next","Avenir",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:500;color:var(--black);line-height:1.25}
+.wrap{width:90.5%;max-width:var(--max);margin:0 auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+
+/* Header */
+.site-header{background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:122px;border-bottom:1px solid var(--line)}
+.logo{margin-left:3.4%}
+.logo img{width:110px;height:auto}
+.site-nav ul{list-style:none;display:flex;gap:0}
+.site-nav a{display:block;padding:8px 20px;text-decoration:none;font-size:14px;font-weight:400;color:var(--black);transition:color .2s}
+.site-nav li:last-child a{padding-right:84px}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:#000;margin:5px 0}
+
+/* Shared bits */
+.btn{display:inline-block;padding:9px 26px;font-size:13px;font-weight:400;text-decoration:none;border:1px solid #000;color:#000;background:#fff;transition:background .2s,color .2s}
+.btn:hover{background:#000;color:#fff}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 25px}
+.btn.solid:hover{background:#fff;color:var(--accent)}
+.rule-title{display:flex;align-items:center;gap:56px;margin-bottom:46px}
+.rule-title::before,.rule-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.rule-title h2{font-size:24px;letter-spacing:.04em;white-space:nowrap}
+.spaced{letter-spacing:.09em}
+
+/* Contact + sponsors + footer */
+.contact{text-align:center;padding:70px 0 20px}
+.contact h2{font-size:24px;letter-spacing:.04em;max-width:340px;margin:0 auto 22px}
+.contact p{font-size:13px;font-weight:400;margin-bottom:14px}
+.contact a{text-decoration:none}
+.contact a:hover{color:var(--accent)}
+.sponsors{background:linear-gradient(var(--bg) 0,var(--bg) 26px,var(--white) 26px);padding:0 0 26px}
+.sponsors .logos{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.sponsors .logos img{height:auto;object-fit:contain}
+.sponsors p{text-align:center;font-style:italic;font-size:13px;font-weight:400;margin-top:12px}
+.site-footer .wrap{border-top:1px solid var(--line);padding:24px 0 22px;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:400}
+
+@media (max-width:900px){
+  .wrap{width:92%}
+  .site-header .wrap{height:90px;position:relative}
+  .logo{margin-left:0}
+  .logo img{width:80px}
+  .menu-btn{display:block}
+  .site-nav ul{display:none;position:absolute;top:90px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);z-index:20;padding:6px 0 12px}
+  .site-nav ul.open{display:flex}
+  .site-nav li:last-child a{padding-right:20px}
+  .rule-title{gap:18px}
+  .sponsors{background:var(--white);padding-top:20px}
+}
+
+/* Page banner with overlapping white title card (Research, Publications) */
+.page-hero img{width:100%;height:auto;aspect-ratio:1223/344;object-fit:cover}
+.page-hero .title-card{position:relative;z-index:2;width:62.1%;margin:-9.2% auto 0;background:#fff;padding:5.2% 0 4.4%;text-align:center}
+.page-hero .title-card h1{font-size:40px;font-weight:500}
+.full-bleed{width:100%}
+.full-bleed img{width:100%;height:auto}
+@media (max-width:900px){
+  .page-hero .title-card{width:100%;margin-top:0;padding:22px 0}
+  .page-hero .title-card h1{font-size:30px}
+}
+
+
+/* ---- News ---- */
+.news{background:#fff;position:relative;margin-top:10px}
+.news .slide{display:none;min-height:375px;align-items:center;justify-content:center;gap:50px;padding:30px 0}
+.news .slide.active{display:flex;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.news .slide img{width:414px;height:auto}
+.news .slide .copy{text-align:center;width:300px}
+.news .slide h2{font-size:44px;font-weight:600;line-height:.85;color:#0b1a3a;letter-spacing:-.005em}
+.btn.orange{background:#C84B00;border-color:#C84B00;color:#fff;font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:16px;padding:10px 23px;margin-top:38px}
+.btn.orange:hover{background:#fff;color:#C84B00}
+.news .arrow{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;padding:12px}
+.news .arrow svg{width:50px;height:14px;fill:none;stroke:#0b1a3a;stroke-width:1.3}
+.news .arrow.prev{left:5.5%}.news .arrow.next{right:5.5%}
+
+.join{padding:8px 0 70px}
+.join .rule-title{gap:0;margin-bottom:28px}
+.join .rule-title h2{font-size:24px;font-weight:600;padding:0 58px}
+.join-grid{display:grid;grid-template-columns:305px 447px;gap:6px;justify-content:center}
+.card{background:#fff}
+.positions{padding:30px 30px 40px}
+.positions h3{font-size:24px;font-weight:500;text-align:center;margin-bottom:34px}
+.positions p{font-size:13.5px;font-weight:400;line-height:1.3;margin-bottom:22px}
+.apply{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;padding:14px 34px 40px 20px;align-content:start}
+.apply label{display:block;font-size:11px;font-weight:400;margin-bottom:4px}
+.apply input{width:100%;height:40px;border:0;border-radius:20px;background:#EFEFF3;padding:0 16px;font:inherit;font-size:14px}
+.apply input:focus{outline:2px solid #383A4F}
+.apply .apply-btn{align-self:end;height:40px;border:0;border-radius:20px;background:#383A4F;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:18px}
+.apply .apply-btn:hover{background:#000}
+.apply .full-row{grid-column:1}
+.form-note{grid-column:1/-1;font-size:12px;color:#383A4F;min-height:1em}
+
+@media (max-width:900px){
+  .news .slide.active{flex-direction:column}
+  .news .slide img{width:80%}
+  .news .slide h2{font-size:34px}
+  .news .arrow{top:auto;bottom:6px;transform:none}
+  .join-grid{grid-template-columns:1fr;width:92%;margin:0 auto}
+  .join .rule-title h2{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Soft Matter &amp; Complex Fluids Lab — home">
+      <img src="https://static.wixstatic.com/media/8acc51_91676fca7caa4c76b2f1f36be84ed261~mv2.png/v1/fill/w_280,h_242,al_c,q_85/logo_edited.png" alt="Soft Matter &amp; Complex Fluids Lab logo" width="110" height="95">
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="news-updates.html" aria-current="page">News &amp; Updates</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="news" aria-roledescription="carousel" aria-label="Lab news">
+    <button class="arrow prev" aria-label="Previous news item"><svg viewBox="0 0 50 14"><path d="M50 7H1M7 1L1 7l6 6"/></svg></button>
+    <!-- Add more news by copying an <article class="slide"> block -->
+    <article class="slide active">
+      <img src="https://static.wixstatic.com/media/8acc51_05ef9622b27d408cad3105e42d459a5b~mv2.jpg/v1/fill/w_828,h_408,al_c,q_85/BIRAC.jpg" alt="Government of India DBT and BIRAC logos">
+      <div class="copy">
+        <h2>Research team selected for BIRAC's BIG grant</h2>
+        <a class="btn orange" href="https://www.wrcb.in/news/prof-jyoti-seth-and-team-win-big-grant/" target="_blank" rel="noopener">Read More</a>
+      </div>
+    </article>
+    <button class="arrow next" aria-label="Next news item"><svg viewBox="0 0 50 14"><path d="M0 7h49M43 1l6 6-6 6"/></svg></button>
+  </section>
+
+  <section class="join wrap" id="join">
+    <div class="rule-title"><h2>Join Us</h2></div>
+    <div class="join-grid">
+      <div class="card positions">
+        <h3>Open Positions</h3>
+        <p>There are no open positions for the moment.</p>
+        <p>You can drop your resume and we will get back to you.</p>
+      </div>
+      <form class="card apply" id="apply-form" novalidate>
+        <div><label for="a-first">First name</label><input id="a-first" name="First name" autocomplete="given-name"></div>
+        <div><label for="a-last">Last name</label><input id="a-last" name="Last name" autocomplete="family-name"></div>
+        <div><label for="a-email">Email *</label><input id="a-email" name="Email" type="email" required autocomplete="email"></div>
+        <div><label for="a-phone">Phone</label><input id="a-phone" name="Phone" type="tel" autocomplete="tel"></div>
+        <div class="full-row"><label for="a-cv">Link to CV/LinkedIn</label><input id="a-cv" name="Link to CV/LinkedIn" type="url"></div>
+        <button class="apply-btn" type="submit">Apply</button>
+        <p class="form-note" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact">
+    <h2>Contact us for collaborations and licensable technologies</h2>
+    <p>229, Chemical Engineering, IIT Bombay</p>
+    <p><a href="mailto:jyotiseth@iitb.ac.in">jyotiseth@iitb.ac.in</a></p>
+    <p><a href="tel:+912225767226">+91 (22) 2576 7226</a></p>
+  </section>
+  <section class="sponsors" aria-label="Prior sponsors and collaborators">
+    <div class="logos">
+      <img src="https://static.wixstatic.com/media/8acc51_bf8824b1fc1c4132b21fb7705cdffe27~mv2.png/v1/fill/w_330,h_124,al_c,q_85/logo.png" alt="Vedanta" width="132" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_0dd6cab18fd647e0adfb8bdadc6599fe~mv2.png/v1/fill/w_192,h_192,al_c,q_85/logo.png" alt="ONGC" width="77" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_51594c0b878b4e0e810b71aa516ecd80~mv2.jpg/v1/fill/w_322,h_124,al_c,q_85/logo.jpg" alt="HAL" width="128" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_2df7ada794d54832a80a4511064b620d~mv2.png/v1/fill/w_310,h_124,al_c,q_85/logo.png" alt="Pfizer" width="124" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_bfea2f49e1b94bb08c28d726e5e789c3~mv2.png/v1/fill/w_280,h_176,al_c,q_85/logo.png" alt="Mangalam Cement" width="112" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_7554922f132f4045914af8de2dcbf72a~mv2.png/v1/fill/w_292,h_100,al_c,q_85/logo.png" alt="Dow" width="117" loading="lazy">
+    </div>
+    <p>Prior Sponsors &amp; Collaborators</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">© 2023 by Jyoti Seth.</div></footer>
+
+<script>
+const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+(function(){
+  const slides=[...document.querySelectorAll('.news .slide')];let i=0;
+  const show=n=>{slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');};
+  document.querySelector('.news .prev').onclick=()=>show(i-1);
+  document.querySelector('.news .next').onclick=()=>show(i+1);
+})();
+function mailtoForm(id, subjectFn){
+  const form=document.getElementById(id), note=form.querySelector('.form-note');
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const email=form.querySelector('input[type=email]');
+    if(!email.value || !email.checkValidity()){ note.textContent='Please enter a valid email address.'; email.focus(); return; }
+    const f={}; form.querySelectorAll('input,textarea').forEach(el=>{ f[el.name]=el.value.trim(); });
+    const body=Object.entries(f).filter(([k,v])=>v).map(([k,v])=>k+': '+v).join('\n');
+    window.location.href='mailto:jyotiseth@iitb.ac.in?subject='+encodeURIComponent(subjectFn(f))+'&body='+encodeURIComponent(body);
+    note.textContent='Your email app should open with the message ready to send.';
+  });
+}
+mailtoForm('apply-form', f => 'Application: ' + [f['First name'], f['Last name']].filter(Boolean).join(' '));
+</script>
+</body>
+</html>

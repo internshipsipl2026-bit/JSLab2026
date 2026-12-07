@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Soft Matter &amp; Complex Fluid Lab</title>
+<meta name="description" content="Contact the Soft Matter & Complex Fluid Lab, Chemical Engineering, IIT Bombay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Mulish:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4FA; --white:#fff; --black:#000; --ink:#1c1c1c; --muted:#444;
+  --accent:#3D4DAD; --line:#000; --max:1224px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Mulish","Avenir Next","Avenir",Helvetica,Arial,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:500;color:var(--black);line-height:1.25}
+.wrap{width:90.5%;max-width:var(--max);margin:0 auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+
+/* Header */
+.site-header{background:var(--bg)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:122px;border-bottom:1px solid var(--line)}
+.logo{margin-left:3.4%}
+.logo img{width:110px;height:auto}
+.site-nav ul{list-style:none;display:flex;gap:0}
+.site-nav a{display:block;padding:8px 20px;text-decoration:none;font-size:14px;font-weight:400;color:var(--black);transition:color .2s}
+.site-nav li:last-child a{padding-right:84px}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:var(--accent)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:24px;height:2px;background:#000;margin:5px 0}
+
+/* Shared bits */
+.btn{display:inline-block;padding:9px 26px;font-size:13px;font-weight:400;text-decoration:none;border:1px solid #000;color:#000;background:#fff;transition:background .2s,color .2s}
+.btn:hover{background:#000;color:#fff}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 25px}
+.btn.solid:hover{background:#fff;color:var(--accent)}
+.rule-title{display:flex;align-items:center;gap:56px;margin-bottom:46px}
+.rule-title::before,.rule-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.rule-title h2{font-size:24px;letter-spacing:.04em;white-space:nowrap}
+.spaced{letter-spacing:.09em}
+
+/* Contact + sponsors + footer */
+.contact{text-align:center;padding:70px 0 20px}
+.contact h2{font-size:24px;letter-spacing:.04em;max-width:340px;margin:0 auto 22px}
+.contact p{font-size:13px;font-weight:400;margin-bottom:14px}
+.contact a{text-decoration:none}
+.contact a:hover{color:var(--accent)}
+.sponsors{background:linear-gradient(var(--bg) 0,var(--bg) 26px,var(--white) 26px);padding:0 0 26px}
+.sponsors .logos{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.sponsors .logos img{height:auto;object-fit:contain}
+.sponsors p{text-align:center;font-style:italic;font-size:13px;font-weight:400;margin-top:12px}
+.site-footer .wrap{border-top:1px solid var(--line);padding:24px 0 22px;text-align:center;font-size:11px;letter-spacing:.12em;font-weight:400}
+
+@media (max-width:900px){
+  .wrap{width:92%}
+  .site-header .wrap{height:90px;position:relative}
+  .logo{margin-left:0}
+  .logo img{width:80px}
+  .menu-btn{display:block}
+  .site-nav ul{display:none;position:absolute;top:90px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);z-index:20;padding:6px 0 12px}
+  .site-nav ul.open{display:flex}
+  .site-nav li:last-child a{padding-right:20px}
+  .rule-title{gap:18px}
+  .sponsors{background:var(--white);padding-top:20px}
+}
+
+/* Page banner with overlapping white title card (Research, Publications) */
+.page-hero img{width:100%;height:auto;aspect-ratio:1223/344;object-fit:cover}
+.page-hero .title-card{position:relative;z-index:2;width:62.1%;margin:-9.2% auto 0;background:#fff;padding:5.2% 0 4.4%;text-align:center}
+.page-hero .title-card h1{font-size:40px;font-weight:500}
+.full-bleed{width:100%}
+.full-bleed img{width:100%;height:auto}
+@media (max-width:900px){
+  .page-hero .title-card{width:100%;margin-top:0;padding:22px 0}
+  .page-hero .title-card h1{font-size:30px}
+}
+
+
+/* ---- Contact ---- */
+.contact-card{width:63%;margin:11px auto 0;background:#fff;text-align:center;padding:30px 0 34px}
+.contact-card h1{font-size:40px;font-weight:500;margin-bottom:18px}
+.contact-card p{font-size:13px;font-weight:400;margin-bottom:10px}
+.contact-card a{text-decoration:none}
+.contact-card a:hover{color:var(--accent)}
+.contact-card .sep{display:inline-block;width:1px;height:16px;background:#000;margin:0 18px;vertical-align:-3px}
+
+.msg-wrap{padding:22px 0 80px}
+.form-intro{text-align:center;font-size:14px;font-weight:400;margin:6px 0 18px}
+.msg{width:61.3%;margin:0 auto;background:#000;color:#fff;padding:32px 0 40px}
+.msg .grid{width:465px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.msg .full{grid-column:1/-1}
+.msg label{display:block;font-size:13px;font-weight:400;padding-top:10px}
+.msg input,.msg textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #fff;color:#fff;font:inherit;font-size:14px;padding:8px 0 6px;resize:vertical}
+.msg textarea{height:80px}
+.msg input:focus,.msg textarea:focus{outline:none;border-bottom-width:2px}
+.msg button{grid-column:1/-1;justify-self:center;background:none;border:0;color:#fff;font:inherit;font-size:14px;font-weight:400;cursor:pointer;padding:12px 30px;margin-top:10px}
+.msg button:hover{text-decoration:underline}
+.msg .form-note{grid-column:1/-1;text-align:center;font-size:12px;color:#ccc;min-height:1em}
+@media (max-width:900px){ .contact-card,.msg{width:100%} .msg .grid{width:88%} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Soft Matter &amp; Complex Fluids Lab — home">
+      <img src="https://static.wixstatic.com/media/8acc51_91676fca7caa4c76b2f1f36be84ed261~mv2.png/v1/fill/w_280,h_242,al_c,q_85/logo_edited.png" alt="Soft Matter &amp; Complex Fluids Lab logo" width="110" height="95">
+    </a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="site-nav" aria-label="Main">
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="news-updates.html">News &amp; Updates</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap">
+    <img src="https://static.wixstatic.com/media/8acc51_92348340323d47479f6bfed51795277f~mv2.png/v1/fill/w_2446,h_688,al_c,q_85/iit-bombay.png" alt="Main gate of the Indian Institute of Technology Bombay" style="width:100%;aspect-ratio:1223/344;object-fit:cover">
+    <div class="contact-card">
+      <h1>Contact Us</h1>
+      <p>229, Chemical Engineering, IIT Bombay</p>
+      <p><a href="mailto:jyotiseth@iitb.ac.in">jyotiseth@iitb.ac.in</a><span class="sep" aria-hidden="true"></span><a href="tel:+912225767226">+91 (22) 2576 7226</a></p>
+    </div>
+  </section>
+
+  <section class="msg-wrap wrap">
+    <p class="form-intro">You can also contact us by filling this contact form:</p>
+    <form class="msg" id="contact-form" novalidate>
+      <div class="grid">
+        <div><label for="c-first">First Name</label><input id="c-first" name="First name" autocomplete="given-name"></div>
+        <div><label for="c-last">Last Name</label><input id="c-last" name="Last name" autocomplete="family-name"></div>
+        <div><label for="c-email">Email *</label><input id="c-email" name="Email" type="email" required autocomplete="email"></div>
+        <div><label for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" autocomplete="tel"></div>
+        <div class="full"><label for="c-subject">Subject</label><input id="c-subject" name="Subject"></div>
+        <div class="full"><label for="c-message">Message</label><textarea id="c-message" name="Message"></textarea></div>
+        <button type="submit">Submit</button>
+        <p class="form-note" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="sponsors" aria-label="Prior sponsors and collaborators">
+    <div class="logos">
+      <img src="https://static.wixstatic.com/media/8acc51_bf8824b1fc1c4132b21fb7705cdffe27~mv2.png/v1/fill/w_330,h_124,al_c,q_85/logo.png" alt="Vedanta" width="132" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_0dd6cab18fd647e0adfb8bdadc6599fe~mv2.png/v1/fill/w_192,h_192,al_c,q_85/logo.png" alt="ONGC" width="77" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_51594c0b878b4e0e810b71aa516ecd80~mv2.jpg/v1/fill/w_322,h_124,al_c,q_85/logo.jpg" alt="HAL" width="128" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_2df7ada794d54832a80a4511064b620d~mv2.png/v1/fill/w_310,h_124,al_c,q_85/logo.png" alt="Pfizer" width="124" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_bfea2f49e1b94bb08c28d726e5e789c3~mv2.png/v1/fill/w_280,h_176,al_c,q_85/logo.png" alt="Mangalam Cement" width="112" loading="lazy">
+      <img src="https://static.wixstatic.com/media/8acc51_7554922f132f4045914af8de2dcbf72a~mv2.png/v1/fill/w_292,h_100,al_c,q_85/logo.png" alt="Dow" width="117" loading="lazy">
+    </div>
+    <p>Prior Sponsors &amp; Collaborators</p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">© 2023 by Jyoti Seth.</div></footer>
+
+<script>
+const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+function mailtoForm(id, subjectFn){
+  const form=document.getElementById(id), note=form.querySelector('.form-note');
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const email=form.querySelector('input[type=email]');
+    if(!email.value || !email.checkValidity()){ note.textContent='Please enter a valid email address.'; email.focus(); return; }
+    const f={}; form.querySelectorAll('input,textarea').forEach(el=>{ f[el.name]=el.value.trim(); });
+    const body=Object.entries(f).filter(([k,v])=>v).map(([k,v])=>k+': '+v).join('\n');
+    window.location.href='mailto:jyotiseth@iitb.ac.in?subject='+encodeURIComponent(subjectFn(f))+'&body='+encodeURIComponent(body);
+    note.textContent='Your email app should open with the message ready to send.';
+  });
+}
+mailtoForm('contact-form', f => f['Subject'] || 'Website enquiry');
+</script>
+</body>
+</html>
